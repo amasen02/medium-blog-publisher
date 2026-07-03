@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medium-blog-publisher"
+version = "1.0.0"
+description = "Publish Markdown articles to Medium via its official API, or stage local drafts when no token is configured."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Ama Senevirathne" }]
+dependencies = []
+
+[project.scripts]
+medium-publisher = "medium_publisher.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/amasen02/medium-blog-publisher"
+Issues = "https://github.com/amasen02/medium-blog-publisher/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
