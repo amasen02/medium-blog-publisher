@@ -32,3 +32,14 @@ jobs:
         run: |
           python -m pip install --upgrade build
           python -m build
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build image
+        run: docker build -t medium-blog-publisher:ci .
+
+      - name: Smoke test the built image
+        run: docker run --rm medium-blog-publisher:ci validate content/example-article.md
