@@ -2,6 +2,10 @@
 .github/
 tests/
 drafts/
+# `drafts/` above is anchored at the build context root, so it does not
+# cover the gitignored staging directory that `COPY content ./content`
+# would otherwise bake into the image from a local working tree.
+content/drafts/
 __pycache__/
 *.pyc
 .pytest_cache/

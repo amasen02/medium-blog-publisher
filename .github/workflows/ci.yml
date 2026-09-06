@@ -10,6 +10,26 @@ permissions:
   contents: read
 
 jobs:
+  drafts-untracked:
+    # content/drafts/ is gitignored, but a .gitignore rule does not untrack a
+    # path that is already in the index -- that is exactly how an unreviewed
+    # draft stayed readable in this public repo after the commit that claimed to
+    # have removed it. Fail the build if any draft is tracked again.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: No unreviewed drafts may be tracked
+        run: |
+          tracked="$(git ls-files content/drafts/)"
+          if [ -n "$tracked" ]; then
+            echo "::error::Unreviewed drafts are tracked in a public repo:"
+            echo "$tracked"
+            echo "Untrack them with: git rm --cached <path>"
+            exit 1
+          fi
+          echo "content/drafts/ is untracked, as .gitignore claims."
+
   test:
     strategy:
       matrix:

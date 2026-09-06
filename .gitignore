@@ -32,9 +32,16 @@ Thumbs.db
 /drafts/
 
 # Real, unreviewed articles awaiting approval before they're publishable
-# anywhere. Only the generic example article is committed; a real draft's
-# publish_status inside this repo is irrelevant if the source text itself is
-# already sitting in a public GitHub repo before it's been reviewed.
+# anywhere: a draft's Medium publish_status is irrelevant if the source text is
+# already sitting in a public GitHub repo before anyone has reviewed it.
+#
+# This rule only keeps NEW files out of the index. It has no effect on a path
+# git already tracks, so a draft that has been committed must be untracked with
+# `git rm --cached` before the rule governs it -- the drafts-untracked job in
+# .github/workflows/ci.yml fails the build if anything under content/drafts/ is
+# tracked, so the invariant is enforced rather than merely described. Note that
+# untracking a draft removes it from HEAD only; a draft that was pushed stays
+# readable in the commits that carried it.
 /content/drafts/
 
 # Scratch
